@@ -1,7 +1,7 @@
 # 📦 node-orders-api
-![Node.js](https://img.shields.io/badge/Node.js-18.x-339933?logo=node.js&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20.19+-339933?logo=node.js&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-7.x-47A248?logo=mongodb&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)
 ![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
 ![Swagger](https://img.shields.io/badge/Docs-Swagger-85EA2D?logo=swagger&logoColor=black)
 
@@ -22,6 +22,20 @@ npm install
 cp .env.example .env
 npm run dev
 ```
+
+Requer Node.js 20.19 ou superior e um MongoDB acessível. A API sobe em `http://localhost:3000`.
+
+### Variáveis de ambiente
+
+| Variável | Exemplo | Para que serve |
+|---|---|---|
+| `PORT` | `3000` | Porta da API |
+| `MONGODB_URI` | `mongodb://localhost:27017/order-api` | Conexão com o banco |
+| `JWT_SECRET` | — | Segredo que assina os tokens |
+| `JWT_EXPIRES_IN` | `24h` | Validade do token |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | `admin` / `admin123` | Credenciais de login |
+
+Troque o segredo e a senha antes de publicar.
 
 ## 🔐 Login
 ```bash
@@ -63,6 +77,19 @@ curl -X POST http://localhost:3000/order \
     "dataCriacao": "2023-07-19T12:24:11.5299601+00:00",
     "items": [{ "idItem": "2434", "quantidadeItem": 1, "valorItem": 1000 }]
   }'
+```
+
+## 📁 Estrutura
+
+```text
+src/
+├── config/        # Conexão com o MongoDB
+├── controllers/   # Login e pedidos
+├── docs/          # Swagger
+├── middleware/    # Verificação do JWT
+├── models/        # Schema de pedido
+├── routes/
+└── utils/         # Mapeamento de campos
 ```
 
 ## 🛠️ Tecnologias
